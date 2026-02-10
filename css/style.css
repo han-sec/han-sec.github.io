@@ -85,6 +85,7 @@ body {
     font-weight: 600;
     color: #fff;
     margin-bottom: 0.75rem;
+    text-decoration: none;
 }
 
 .sidebar-name {
@@ -275,6 +276,7 @@ header {
     font-size: 2.2rem;
     font-weight: 600;
     color: #fff;
+    text-decoration: none;
 }
 
 h1 {
