@@ -1,0 +1,20 @@
+---
+layout: default
+---
+
+<article class="post-page">
+    <div class="post-header">
+        <a href="{{ '/' | relative_url }}#writeups" class="post-back">&larr; Back to write-ups</a>
+        <div class="post-meta-header">
+            {% if page.tag %}<span class="writeup-tag">{{ page.tag }}</span>{% endif %}
+            <time class="post-date">{{ page.date | date: "%B %d, %Y" }}</time>
+        </div>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.description %}
+        <p class="post-description">{{ page.description }}</p>
+        {% endif %}
+    </div>
+    <div class="post-content">
+        {{ content }}
+    </div>
+</article>

@@ -22,7 +22,7 @@
     --success: #22c55e;
     --warning: #f59e0b;
     --finding-high: #ef4444;
-    --nav-bg: rgba(10, 15, 26, 0.8);
+    --nav-bg: rgba(17, 24, 45, 0.85);
 }
 
 /* Light theme */
@@ -40,7 +40,7 @@
     --success: #16a34a;
     --warning: #d97706;
     --finding-high: #dc2626;
-    --nav-bg: rgba(248, 250, 252, 0.8);
+    --nav-bg: rgba(241, 245, 249, 0.85);
 }
 
 html {
@@ -71,22 +71,24 @@ a:hover {
 /* ==================== */
 .navbar {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 2rem);
+    max-width: 1100px;
     z-index: 100;
     background: var(--nav-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-subtle);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(59, 130, 246, 0.05);
     transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .navbar-inner {
-    max-width: 1100px;
-    margin: 0 auto;
     padding: 0 2rem;
-    height: 64px;
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -98,9 +100,9 @@ a:hover {
 }
 
 .nav-logo {
-    height: 32px;
+    height: 40px;
     width: auto;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .nav-links {
@@ -158,8 +160,8 @@ a:hover {
 }
 
 .nav-social svg {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
 }
 
 /* Theme Toggle */
@@ -167,7 +169,7 @@ a:hover {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 0.4rem;
+    padding: 0.5rem;
     color: var(--text-secondary);
     cursor: pointer;
     display: flex;
@@ -182,8 +184,8 @@ a:hover {
 }
 
 .theme-toggle svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
 }
 
 .theme-toggle .icon-sun,
@@ -605,6 +607,132 @@ td a:hover {
 }
 
 /* ==================== */
+/* Post Page            */
+/* ==================== */
+.post-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 7rem 2rem 3rem;
+}
+
+.post-back {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    transition: color 0.15s ease;
+}
+
+.post-back:hover {
+    color: var(--accent);
+}
+
+.post-meta-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.post-date {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.post-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.post-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.post-content {
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.post-content h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+}
+
+.post-content h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2rem 0 0.75rem;
+}
+
+.post-content p {
+    margin-bottom: 1.25rem;
+}
+
+.post-content code {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.88em;
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.post-content pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.post-content pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.post-content ul, .post-content ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+}
+
+.post-content li {
+    margin-bottom: 0.5rem;
+}
+
+.post-content blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.post-content img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+}
+
+/* Write-ups Page */
+.writeups-page {
+    padding-top: 7rem;
+}
+
+/* ==================== */
 /* Footer               */
 /* ==================== */
 .site-footer {
@@ -632,13 +760,14 @@ td a:hover {
     .nav-links {
         display: none;
         position: absolute;
-        top: 64px;
+        top: 80px;
         left: 0;
         right: 0;
         background: var(--bg-surface);
-        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border-subtle);
+        border-radius: 0 0 16px 16px;
         flex-direction: column;
-        padding: 1rem 2rem;
+        padding: 0.75rem 1.5rem;
         gap: 0;
     }
 

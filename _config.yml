@@ -1,0 +1,15 @@
+title: Han | Web3 Security Researcher
+description: Web3 security researcher and audit contest participant.
+url: https://han-sec.github.io
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+
+permalink: /writeups/:title/
+
+exclude:
+  - data
+  - README.md
+  - Gemfile
+  - Gemfile.lock

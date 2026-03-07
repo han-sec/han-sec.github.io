@@ -1,0 +1,23 @@
+---
+layout: default
+title: Write-ups | Han
+---
+
+<div class="section writeups-page" id="writeups">
+    <div class="section-header">
+        <h2 class="section-title">All Write-ups</h2>
+        <p class="section-subtitle">Detailed breakdowns of findings and security insights.</p>
+    </div>
+    <div class="writeups-grid">
+        {% for post in site.posts %}
+        <a href="{{ post.url | relative_url }}" class="writeup-card">
+            {% if post.tag %}<div class="writeup-tag">{{ post.tag }}</div>{% endif %}
+            <h3 class="writeup-title">{{ post.title }}</h3>
+            <p class="writeup-desc">{{ post.description }}</p>
+            <div class="writeup-meta">
+                <span class="writeup-source">{{ post.date | date: "%B %Y" }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
