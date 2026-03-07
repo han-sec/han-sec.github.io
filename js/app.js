@@ -28,7 +28,7 @@ function calculateStats(contests) {
 }
 
 // =====================================================
-// Render stats cards
+// Render stats as cards in audits section
 // =====================================================
 function renderStats(contests) {
     const container = document.getElementById("stats-container");
@@ -90,25 +90,72 @@ if (savedTheme) {
 }
 
 // =====================================================
-// Sidebar toggle (mobile)
+// Mobile menu toggle
 // =====================================================
-function toggleSidebar() {
-    document.querySelector(".sidebar").classList.toggle("open");
-    document.querySelector(".overlay").classList.toggle("active");
+function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("open");
 }
 
-document.querySelectorAll(".nav-menu a").forEach(link => {
+// Close mobile menu on link click
+document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", () => {
-        if (window.innerWidth <= 768) toggleSidebar();
+        document.getElementById("nav-links").classList.remove("open");
+    });
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll("section[id], header[id]");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) {
+            current = section.getAttribute("id");
+        }
+    });
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${current}`) {
+            link.classList.add("active");
+        }
     });
 });
 
 // =====================================================
-// Initialize - fetch data and render
+// Table expand/collapse
 // =====================================================
-fetch("data/contests.json")
-    .then(res => res.json())
-    .then(contests => {
-        renderStats(contests);
-        renderTable(contests);
-    });
+function toggleTable() {
+    const container = document.getElementById("table-container");
+    const wrapper = document.getElementById("table-wrapper");
+    const btn = container.querySelector(".table-expand button");
+    const isExpanded = container.classList.toggle("expanded");
+    wrapper.classList.toggle("expanded");
+    btn.textContent = isExpanded ? "Show less" : "Show all contests";
+}
+
+// =====================================================
+// Contest data
+// =====================================================
+const contests = [
+    { date: "2025 Oct", name: "Citrea", url: "https://cantina.xyz/code/49b9e08d-4f8f-4103-b6e5-f5f43cf9faa1/overview", platform: "Cantina", tag: "L2", findings: [], earnings: "$1,390", rank: "8th" },
+    { date: "2025 May", name: "Telcoin", url: "https://cantina.xyz/code/26d5255b-6f68-46cf-be55-81dd565d9d16/README.md", platform: "Cantina", tag: "L1", findings: [{ count: 1, severity: "H" }], earnings: "$1", rank: "" },
+    { date: "2025 May", name: "Aquarius", url: "https://cantina.xyz/code/990ce947-05da-443e-b397-be38a65f0bff/overview", platform: "Cantina", tag: "DeFi", findings: [{ count: 2, severity: "L" }], earnings: "$0", rank: "" },
+    { date: "2025 Apr", name: "Velvet V4", url: "https://cantina.xyz/competitions/8cf9c7a0-a7a6-446a-8577-1e2c254eb5a8", platform: "Cantina", tag: "DeFi", findings: [{ count: 2, severity: "M" }, { count: 3, severity: "L" }], earnings: "$238", rank: "23 / 624" },
+    { date: "2025 Jan", name: "QuantAMM", url: "https://codehawks.cyfrin.io/c/2024-12-quantamm", platform: "CodeHawks", tag: "DeFi", findings: [{ count: 2, severity: "H" }], earnings: "143 OP", rank: "45 / 97" },
+    { date: "2025 Jan", name: "Napier V2", url: "https://cantina.xyz/competitions/58cd719b-9004-4eca-a113-41d1691c0711", platform: "Cantina", tag: "", findings: [], earnings: "$0", rank: "" },
+    { date: "2024 Nov", name: "Collar", url: "https://cantina.xyz/competitions/050711ca-a6d1-4fdd-9f94-3816233c1bd5", platform: "Cantina", tag: "", findings: [{ count: 1, severity: "L" }], earnings: "$0", rank: "" },
+    { date: "2024 Nov", name: "Debita V3", url: "https://audits.sherlock.xyz/contests/627", platform: "Sherlock", tag: "", findings: [{ count: 1, severity: "H" }], earnings: "$7", rank: "" },
+    { date: "2024 Nov", name: "One-world", url: "https://codehawks.cyfrin.io/c/2024-10-one-world", platform: "Codehawks", tag: "", findings: [], earnings: "$0", rank: "" },
+    { date: "2024 Nov", name: "Sablier Flow", url: "https://codehawks.cyfrin.io/c/2024-10-sablier", platform: "Codehawks", tag: "", findings: [], earnings: "$0", rank: "" },
+    { date: "2024 Oct", name: "Stakelink", url: "https://codehawks.cyfrin.io/c/2024-09-stakelink", platform: "Codehawks", tag: "", findings: [], earnings: "$0", rank: "" },
+    { date: "2024 Aug", name: "Uniswap V4", url: "https://cantina.xyz/competitions/e2cf6906-ec8b-4c78-a585-74ac90615659", platform: "Cantina", tag: "", findings: [], earnings: "$0", rank: "" },
+    { date: "2024 Aug", name: "Tadle Project", url: "https://codehawks.cyfrin.io/c/2024-08-tadle", platform: "Codehawks", tag: "", findings: [{ count: 3, severity: "H" }, { count: 2, severity: "L" }], earnings: "$18", rank: "85" }
+];
+
+// =====================================================
+// Initialize
+// =====================================================
+renderStats(contests);
+renderTable(contests);
