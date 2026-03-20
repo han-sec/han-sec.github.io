@@ -16,15 +16,13 @@ title: Han | Web3 Security Researcher
 </header>
 
 <main>
-    <!-- Audits Section -->
+    <!-- Audits Carousel -->
     <section class="section" id="audits">
         <div class="section-header">
             <h2 class="section-title">Audit Contests</h2>
             <p class="section-subtitle">A log of my competitive audit journey across platforms.</p>
         </div>
-        <div class="stats-grid" id="stats-container"></div>
 
-        <!-- Payout Carousel -->
         <div class="carousel-section">
             <div class="carousel-header">
                 <h3 class="carousel-title">Paid Contests</h3>
@@ -39,28 +37,8 @@ title: Han | Web3 Security Researcher
             </div>
             <div class="carousel-track" id="carousel-track"></div>
         </div>
-
-        <div class="table-container" id="table-container">
-            <div class="table-wrapper" id="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Contest</th>
-                            <th>Platform</th>
-                            <th>Tag</th>
-                            <th>Findings</th>
-                            <th>Earnings</th>
-                            <th>Rank</th>
-                        </tr>
-                    </thead>
-                    <tbody id="contests-table"></tbody>
-                </table>
-            </div>
-            <div class="table-fade"></div>
-            <div class="table-expand">
-                <button onclick="toggleTable()">Show all contests</button>
-            </div>
+        <div class="section-more">
+            <a href="{{ '/audits' | relative_url }}">View all contests &rarr;</a>
         </div>
     </section>
 

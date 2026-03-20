@@ -32,6 +32,7 @@ function calculateStats(contests) {
 // =====================================================
 function renderStats(contests) {
     const container = document.getElementById("stats-container");
+    if (!container) return;
     const stats = calculateStats(contests);
     container.innerHTML = stats.map(s => `
         <div class="stat-card">
@@ -46,6 +47,7 @@ function renderStats(contests) {
 // =====================================================
 function renderTable(contests) {
     const tbody = document.getElementById("contests-table");
+    if (!tbody) return;
     tbody.innerHTML = contests.map(c => {
         const findingsHtml = c.findings.length === 0
             ? (c.earnings !== "$0" ? "\u2013" : "0")
@@ -179,7 +181,7 @@ function renderCarousel(contests) {
             }).join(" ");
 
         const rankHtml = c.rank
-            ? `<span class="carousel-card-rank">#${c.rank}</span>`
+            ? `<span class="carousel-card-rank">${c.rank}</span>`
             : "";
 
         return `<a href="${c.url}" target="_blank" class="carousel-card">
