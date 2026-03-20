@@ -141,7 +141,7 @@ function toggleTable() {
 // Contest data
 // =====================================================
 const contests = [
-    { date: "2025 Oct", name: "Citrea", url: "https://cantina.xyz/code/49b9e08d-4f8f-4103-b6e5-f5f43cf9faa1/overview", platform: "Cantina", tag: "L2", findings: [], earnings: "$1,390", rank: "8th" },
+    { date: "2025 Oct", name: "Citrea", url: "https://cantina.xyz/code/49b9e08d-4f8f-4103-b6e5-f5f43cf9faa1/overview", platform: "Cantina", tag: "L2", findings: [{ count: 1, severity: "M" }], earnings: "$1,390", rank: "8th" },
     { date: "2025 May", name: "Telcoin", url: "https://cantina.xyz/code/26d5255b-6f68-46cf-be55-81dd565d9d16/README.md", platform: "Cantina", tag: "L1", findings: [{ count: 1, severity: "H" }], earnings: "$1", rank: "" },
     { date: "2025 May", name: "Aquarius", url: "https://cantina.xyz/code/990ce947-05da-443e-b397-be38a65f0bff/overview", platform: "Cantina", tag: "DeFi", findings: [{ count: 2, severity: "L" }], earnings: "$0", rank: "" },
     { date: "2025 Apr", name: "Velvet V4", url: "https://cantina.xyz/competitions/8cf9c7a0-a7a6-446a-8577-1e2c254eb5a8", platform: "Cantina", tag: "DeFi", findings: [{ count: 2, severity: "M" }, { count: 3, severity: "L" }], earnings: "$238", rank: "23 / 624" },
