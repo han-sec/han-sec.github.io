@@ -727,6 +727,149 @@ td a:hover {
     margin: 1.5rem 0;
 }
 
+/* ==================== */
+/* Payout Carousel      */
+/* ==================== */
+.carousel-section {
+    margin-bottom: 2rem;
+}
+
+.carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.carousel-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.carousel-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.carousel-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.carousel-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.carousel-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.25rem;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-card {
+    flex: 0 0 260px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.carousel-card:hover {
+    border-color: var(--accent);
+    background: var(--bg-surface-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    color: var(--text-primary);
+}
+
+.carousel-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.carousel-card-name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.carousel-card-platform {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.15rem 0.5rem;
+}
+
+.carousel-card-details {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.carousel-card-earnings {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+.carousel-card-findings {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.carousel-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.carousel-card-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.carousel-card-rank {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+}
+
 /* Write-ups Page */
 .writeups-page {
     padding-top: 7rem;
@@ -819,6 +962,10 @@ td a:hover {
 
     .writeups-grid {
         grid-template-columns: 1fr;
+    }
+
+    .carousel-card {
+        flex: 0 0 220px;
     }
 
     th, td {

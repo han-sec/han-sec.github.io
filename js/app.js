@@ -155,7 +155,59 @@ const contests = [
 ];
 
 // =====================================================
+// Payout Carousel
+// =====================================================
+function renderCarousel(contests) {
+    const track = document.getElementById("carousel-track");
+    if (!track) return;
+
+    const paid = contests.filter(c => {
+        if (c.earnings === "$0") return false;
+        const match = c.earnings.match(/\$([\d,]+)/);
+        if (match) return parseFloat(match[1].replace(",", "")) > 0;
+        return c.earnings !== "$0" && c.earnings !== "";
+    });
+
+    track.innerHTML = paid.map(c => {
+        const findingsHtml = c.findings.length === 0
+            ? ""
+            : c.findings.map(f => {
+                const cls = f.severity === "H" ? "finding-high"
+                          : f.severity === "M" ? "finding-medium"
+                          : "finding-low";
+                return `<span class="${cls}">${f.count}${f.severity}</span>`;
+            }).join(" ");
+
+        const rankHtml = c.rank
+            ? `<span class="carousel-card-rank">#${c.rank}</span>`
+            : "";
+
+        return `<a href="${c.url}" target="_blank" class="carousel-card">
+            <div class="carousel-card-top">
+                <span class="carousel-card-name">${c.name}</span>
+                <span class="carousel-card-platform">${c.platform}</span>
+            </div>
+            <div class="carousel-card-details">
+                <span class="carousel-card-earnings">${c.earnings}</span>
+                <span class="carousel-card-findings">${findingsHtml}</span>
+            </div>
+            <div class="carousel-card-bottom">
+                <span class="carousel-card-date">${c.date}</span>
+                ${rankHtml}
+            </div>
+        </a>`;
+    }).join("");
+}
+
+function scrollCarousel(direction) {
+    const track = document.getElementById("carousel-track");
+    if (!track) return;
+    track.scrollBy({ left: direction * 280, behavior: "smooth" });
+}
+
+// =====================================================
 // Initialize
 // =====================================================
 renderStats(contests);
 renderTable(contests);
+renderCarousel(contests);
