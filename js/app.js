@@ -158,11 +158,11 @@ const contests = [
 ];
 
 // =====================================================
-// Payout Carousel
+// Render paid contests table (homepage)
 // =====================================================
-function renderCarousel(contests) {
-    const track = document.getElementById("carousel-track");
-    if (!track) return;
+function renderPaidTable(contests) {
+    const tbody = document.getElementById("paid-contests-table");
+    if (!tbody) return;
 
     const paid = contests.filter(c => {
         if (c.earnings === "$0") return false;
@@ -171,41 +171,28 @@ function renderCarousel(contests) {
         return c.earnings !== "$0" && c.earnings !== "";
     });
 
-    track.innerHTML = paid.map(c => {
+    tbody.innerHTML = paid.map(c => {
         const findingsHtml = c.findings.length === 0
-            ? ""
+            ? "\u2013"
             : c.findings.map(f => {
                 const cls = f.severity === "H" ? "finding-high"
                           : f.severity === "M" ? "finding-medium"
                           : "finding-low";
                 return `<span class="${cls}">${f.count}${f.severity}</span>`;
-            }).join(" ");
+            }).join(", ");
 
-        const rankHtml = c.rank
-            ? `<span class="carousel-card-rank">${c.rank}</span>`
-            : "";
+        const tagHtml = c.tag ? `<span class="tag">${c.tag}</span>` : "\u2013";
 
-        return `<a href="${c.url}" target="_blank" class="carousel-card">
-            <div class="carousel-card-top">
-                <span class="carousel-card-name">${c.name}</span>
-                <span class="carousel-card-platform">${c.platform}</span>
-            </div>
-            <div class="carousel-card-details">
-                <span class="carousel-card-earnings">${c.earnings}</span>
-                <span class="carousel-card-findings">${findingsHtml}</span>
-            </div>
-            <div class="carousel-card-bottom">
-                <span class="carousel-card-date">${c.date}</span>
-                ${rankHtml}
-            </div>
-        </a>`;
+        return `<tr>
+            <td>${c.date}</td>
+            <td><a href="${c.url}" target="_blank">${c.name}</a></td>
+            <td>${c.platform}</td>
+            <td>${tagHtml}</td>
+            <td>${findingsHtml}</td>
+            <td class="earnings">${c.earnings}</td>
+            <td${c.rank ? ' class="rank"' : ''}>${c.rank || "\u2013"}</td>
+        </tr>`;
     }).join("");
-}
-
-function scrollCarousel(direction) {
-    const track = document.getElementById("carousel-track");
-    if (!track) return;
-    track.scrollBy({ left: direction * 280, behavior: "smooth" });
 }
 
 // =====================================================
@@ -213,4 +200,4 @@ function scrollCarousel(direction) {
 // =====================================================
 renderStats(contests);
 renderTable(contests);
-renderCarousel(contests);
+renderPaidTable(contests);
