@@ -141,6 +141,7 @@ function toggleTable() {
 // Contest data
 // =====================================================
 const contests = [
+    { date: "2026 Apr", name: "Autonolas", url: "https://code4rena.com/audits/2026-03-autonolas", platform: "Code4rena", tag: "Agents", findings: [{ count: 1, severity: "M" }], earnings: "$141", rank: "48" },
     { date: "2026 Jan", name: "Rujira", url: "https://code4rena.com/audits/2025-12-rujira", platform: "Code4rena", tag: "Cosmos", findings: [{ count: 2, severity: "H" }, { count: 1, severity: "M" }], earnings: "$154", rank: "55" },
     { date: "2025 Oct", name: "Citrea", url: "https://cantina.xyz/code/49b9e08d-4f8f-4103-b6e5-f5f43cf9faa1/overview", platform: "Cantina", tag: "L2", findings: [{ count: 1, severity: "M" }], earnings: "$1,390", rank: "8th" },
     { date: "2025 May", name: "Telcoin", url: "https://cantina.xyz/code/26d5255b-6f68-46cf-be55-81dd565d9d16/README.md", platform: "Cantina", tag: "L1", findings: [{ count: 1, severity: "H" }], earnings: "$1", rank: "" },
